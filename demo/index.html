@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fluent-icon demo</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #fafafa;
+      color: #242424;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+    p.subtitle {
+      color: #616161;
+      margin-top: 0;
+    }
+
+    /* ── Icon grid ─────────────────────────────────────────────── */
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+    .icon-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 0.5rem;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      transition: box-shadow 0.15s;
+    }
+    .icon-card:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .icon-card fluent-icon {
+      font-size: 0; /* remove inline whitespace */
+    }
+    .icon-card .label {
+      font-size: 0.7rem;
+      color: #616161;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    /* ── Playground ─────────────────────────────────────────────── */
+    .playground {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+    }
+    .playground label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .playground input,
+    .playground select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      width: 200px;
+    }
+    .playground .preview {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f5f5f5;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+    }
+    .playground .preview fluent-icon {
+      font-size: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 &lt;fluent-icon&gt; Web Component</h1>
+  <p class="subtitle">
+    Renders Microsoft Fluent UI System Icons — bundled + on-demand CDN fetch.
+  </p>
+
+  <!-- ── Bundled icons (size 24, regular) ───────────────────── -->
+  <div class="section-title">Bundled Icons (regular, size 24)</div>
+  <div class="icon-grid" id="bundled-grid"></div>
+
+  <!-- ── On-demand CDN icons ────────────────────────────────── -->
+  <div class="section-title">On-Demand CDN Icons (not bundled)</div>
+  <div class="icon-grid">
+    <div class="icon-card">
+      <fluent-icon name="clipboard" size="24" variant="regular"></fluent-icon>
+      <span class="label">clipboard</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="cloud" size="24" variant="regular"></fluent-icon>
+      <span class="label">cloud</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="database" size="24" variant="regular"></fluent-icon>
+      <span class="label">database</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="globe" size="24" variant="regular"></fluent-icon>
+      <span class="label">globe</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="rocket" size="24" variant="regular"></fluent-icon>
+      <span class="label">rocket</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="thumb_like" size="24" variant="regular"></fluent-icon>
+      <span class="label">thumb_like</span>
+    </div>
+  </div>
+
+  <!-- ── Filled variant ─────────────────────────────────────── -->
+  <div class="section-title">Filled Variant</div>
+  <div class="icon-grid">
+    <div class="icon-card">
+      <fluent-icon name="home" size="24" variant="filled" color="#0078d4"></fluent-icon>
+      <span class="label">home (filled)</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="star" size="24" variant="filled" color="#f7630c"></fluent-icon>
+      <span class="label">star (filled)</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="heart" size="24" variant="filled" color="#e74856"></fluent-icon>
+      <span class="label">heart (filled)</span>
+    </div>
+    <div class="icon-card">
+      <fluent-icon name="person" size="24" variant="filled" color="#107c10"></fluent-icon>
+      <span class="label">person (filled)</span>
+    </div>
+  </div>
+
+  <!-- ── Sizes ──────────────────────────────────────────────── -->
+  <div class="section-title">Sizes</div>
+  <div style="display:flex;align-items:end;gap:1.5rem;padding:1rem 0;">
+    <div style="text-align:center;">
+      <fluent-icon name="settings" size="16" variant="regular"></fluent-icon>
+      <div class="label">16</div>
+    </div>
+    <div style="text-align:center;">
+      <fluent-icon name="settings" size="20" variant="regular"></fluent-icon>
+      <div class="label">20</div>
+    </div>
+    <div style="text-align:center;">
+      <fluent-icon name="settings" size="24" variant="regular"></fluent-icon>
+      <div class="label">24</div>
+    </div>
+    <div style="text-align:center;">
+      <fluent-icon name="settings" size="28" variant="regular"></fluent-icon>
+      <div class="label">28</div>
+    </div>
+    <div style="text-align:center;">
+      <fluent-icon name="settings" size="48" variant="regular"></fluent-icon>
+      <div class="label">48</div>
+    </div>
+  </div>
+
+  <!-- ── Playground ─────────────────────────────────────────── -->
+  <div class="section-title">Interactive Playground</div>
+  <div class="playground">
+    <label for="pg-name">Icon name</label>
+    <input id="pg-name" type="text" value="home" placeholder="e.g. home, search, mail" />
+
+    <label for="pg-size">Size</label>
+    <select id="pg-size">
+      <option value="16">16</option>
+      <option value="20">20</option>
+      <option value="24" selected>24</option>
+      <option value="28">28</option>
+      <option value="48">48</option>
+    </select>
+
+    <label for="pg-variant">Variant</label>
+    <select id="pg-variant">
+      <option value="regular" selected>regular</option>
+      <option value="filled">filled</option>
+    </select>
+
+    <label for="pg-color">Color</label>
+    <input id="pg-color" type="text" value="currentColor" placeholder="#0078d4" />
+
+    <div class="preview">
+      <fluent-icon id="pg-icon" name="home" size="24" variant="regular"></fluent-icon>
+      <code id="pg-code">&lt;fluent-icon name="home" size="24" variant="regular"&gt;&lt;/fluent-icon&gt;</code>
+    </div>
+  </div>
+
+  <!-- ── Load the component (adjust path for dev vs dist) ──── -->
+  <script type="module">
+    // Works with both `npm run dev` (serves from demo/) and opening the file after `npm run build`
+    import "./index.js";
+
+    // ── Populate the bundled icons grid ───────────────────────
+    const bundledNames = [
+      "home", "search", "settings", "person", "mail", "calendar",
+      "chat", "call", "document", "folder", "add", "delete",
+      "edit", "save", "share", "copy", "filter", "attach",
+      "dismiss", "checkmark", "more_horizontal", "info",
+      "warning", "eye", "lock_closed", "star", "heart",
+      "arrow_left", "arrow_right", "chevron_down", "chevron_right",
+    ];
+
+    const grid = document.getElementById("bundled-grid");
+    for (const name of bundledNames) {
+      const card = document.createElement("div");
+      card.className = "icon-card";
+      card.innerHTML = `
+        <fluent-icon name="${name}" size="24" variant="regular"></fluent-icon>
+        <span class="label">${name}</span>
+      `;
+      grid.appendChild(card);
+    }
+
+    // ── Playground wiring ─────────────────────────────────────
+    const icon = document.getElementById("pg-icon");
+    const code = document.getElementById("pg-code");
+    const inputs = {
+      name:    document.getElementById("pg-name"),
+      size:    document.getElementById("pg-size"),
+      variant: document.getElementById("pg-variant"),
+      color:   document.getElementById("pg-color"),
+    };
+
+    function updatePlayground() {
+      const n = inputs.name.value.trim();
+      const s = inputs.size.value;
+      const v = inputs.variant.value;
+      const c = inputs.color.value.trim() || "currentColor";
+
+      icon.setAttribute("name", n);
+      icon.setAttribute("size", s);
+      icon.setAttribute("variant", v);
+      icon.setAttribute("color", c);
+
+      const colorAttr = c !== "currentColor" ? ` color="${c}"` : "";
+      code.textContent =
+        `<fluent-icon name="${n}" size="${s}" variant="${v}"${colorAttr}></fluent-icon>`;
+    }
+
+    Object.values(inputs).forEach((el) =>
+      el.addEventListener("input", updatePlayground),
+    );
+  </script>
+</body>
+</html>

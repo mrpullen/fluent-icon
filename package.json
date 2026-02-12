@@ -1,0 +1,41 @@
+{
+  "name": "fluent-icon",
+  "version": "1.0.0",
+  "description": "A <fluent-icon> web component wrapping Microsoft Fluent UI System Icons with bundled defaults and on-demand CDN fetching",
+  "type": "module",
+  "main": "dist/fluent-icon.js",
+  "module": "dist/fluent-icon.js",
+  "types": "dist/fluent-icon.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/fluent-icon.js",
+      "types": "./dist/fluent-icon.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate-bundled.js",
+    "prebuild": "npm run generate",
+    "build": "tsc --noEmit && node esbuild.config.js",
+    "dev": "node esbuild.config.js --serve",
+    "clean": "rimraf dist"
+  },
+  "keywords": [
+    "fluent",
+    "icons",
+    "web-component",
+    "custom-element",
+    "microsoft"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.21.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@fluentui/svg-icons": "^1.1.252"
+  }
+}
